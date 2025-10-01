@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification - Institute Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+        }
+        .verification-card {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .gold-accent {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .success-animation {
+            animation: slideInUp 0.5s ease-out;
+        }
+        @keyframes slideInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-black shadow-2xl border-b border-yellow-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <!-- Institute Logo -->
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg shadow-lg flex items-center justify-center border-2 border-yellow-500">
+                        <svg class="w-10 h-10 text-black" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gold-text">M.M. Institute </h1>
+                        <p class="text-sm text-gray-300">Certificate Verification System</p>
+                        <p class="text-xs text-yellow-400 font-medium">Established 2022 • ISO 9001:2015 & MSME Registered</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="https://youtube.com/@m.m.institute?si=cpMY6x3oVzNFn6GM" class="text-gray-300 hover:text-yellow-400 font-medium transition-colors">YouTube</a>
+                    <a href="https://www.linkedin.com/in/m-m-institute-a23524380?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="text-gray-300 hover:text-yellow-400 font-medium transition-colors">linkedIn</a>
+                    <a href="https://www.instagram.com/m_.m_institute/?utm_source=qr&igsh=MWQ0aHI2eTk0dW5rZQ%3D%3D#" class="text-gray-300 hover:text-yellow-400 font-medium transition-colors">Instagram</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold gold-text mb-4">Certificate Verification</h2>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                Verify the authenticity of certificates issued by our institute. Simply enter the certificate ID below.
+            </p>
+        </div>
+
+        <!-- Verification Form -->
+        <div class="verification-card rounded-2xl shadow-2xl p-8 mb-8">
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-yellow-400 mb-2">Verify Certificate</h3>
+                <p class="text-gray-300">Enter the certificate ID to verify authenticity</p>
+            </div>
+
+            <form id="verificationForm" class="space-y-6">
+                <div class="max-w-md mx-auto">
+                    <div>
+                        <label for="certificateId" class="block text-sm font-medium text-yellow-400 mb-2">
+                            Certificate ID *
+                        </label>
+                        <input 
+                            type="text" 
+                            id="certificateId" 
+                            name="certificateId"
+                            placeholder="e.g., MMUN001"
+                            class="w-full px-4 py-3 bg-gray-900 border border-yellow-500 rounded-lg focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all text-center text-lg font-mono text-white placeholder-gray-400"
+                            required
+                        >
+                        <p class="text-sm text-gray-400 mt-2 text-center">Enter the unique certificate ID to verify authenticity</p>
+                    </div>
+                </div>
+
+
+
+                <button 
+                    type="submit" 
+                    id="verifyBtn"
+                    class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold py-4 px-6 rounded-lg hover:from-yellow-400 hover:to-yellow-500 transform hover:scale-105 transition-all duration-200 shadow-lg border border-yellow-400"
+                >
+                    <span id="btnText">Verify Certificate</span>
+                    <span id="btnLoader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Verifying...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden">
+            <!-- Success Result -->
+            <div id="successResult" class="verification-card rounded-2xl shadow-2xl p-8 success-animation hidden">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-yellow-400">Certificate Verified ✓</h3>
+                        <p class="text-gray-300">This certificate is authentic and valid | ISO 9001:2015 & MSME Registered</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-yellow-500 rounded-lg p-6 space-y-6">
+                    <!-- Certificate Details -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Certificate ID:</span>
+                            <p class="text-lg font-semibold text-white" id="resultCertId">MMUN001</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Student Name:</span>
+                            <p class="text-lg font-semibold text-white" id="resultStudentName">John Doe</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Course:</span>
+                            <p class="text-lg font-semibold text-white" id="resultCourse">Advanced Web Development</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Course Duration:</span>
+                            <p class="text-lg font-semibold text-white" id="resultDuration">6 Months</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Trainer Name:</span>
+                            <p class="text-lg font-semibold text-white" id="resultTrainer">Dr. Sarah Wilson</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Issue Date:</span>
+                            <p class="text-lg font-semibold text-white" id="resultIssueDate">March 15, 2024</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Grade:</span>
+                            <p class="text-lg font-semibold text-white" id="resultGrade">A+</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-yellow-400">Status:</span>
+                            <span class="inline-flex px-3 py-1 rounded-full text-sm font-medium bg-gradient-to-r from-yellow-400 to-yellow-600 text-black">Valid</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Error Result -->
+            <div id="errorResult" class="verification-card rounded-2xl shadow-2xl p-8 success-animation hidden">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-red-400">Certificate Not Found</h3>
+                        <p class="text-gray-300">The certificate details could not be verified</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-900 border border-red-500 rounded-lg p-6">
+                    <h4 class="font-semibold text-red-400 mb-2">Possible reasons:</h4>
+                    <ul class="text-gray-300 space-y-1">
+                        <li>• Certificate ID is incorrect or doesn't exist</li>
+                        <li>• Student name doesn't match our records</li>
+                        <li>• Certificate may have been revoked or expired</li>
+                        <li>• Please contact our office for assistance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mt-12">
+            <div class="verification-card rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-yellow-400 mb-2">Secure Verification</h3>
+                <p class="text-gray-300 text-sm">All certificates are verified against our secure database</p>
+            </div>
+
+            <div class="verification-card rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-yellow-400 mb-2">Instant Results</h3>
+                <p class="text-gray-300 text-sm">Get verification results in seconds</p>
+            </div>
+
+            <div class="verification-card rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 100 19.5 9.75 9.75 0 000-19.5z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-yellow-400 mb-2">24/7 Available</h3>
+                <p class="text-gray-300 text-sm">Verify certificates anytime, anywhere</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-yellow-500 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-gray-300">&copy; 2025 Institute Portal. All rights reserved.</p>
+                <p class="text-sm text-yellow-400 mt-2">For assistance, contact us at mminstitute2022@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample certificate database
+        const certificateDatabase = {
+            'MMUN001': {
+               studentName: 'Khushi Jaiswal',
+                 course: 'Swing Trading ',
+                courseType: 'certificate',
+                duration: '15 Days',
+                trainer: 'Ankur Kr. Mandal',
+                issueDate: 'July 31, 2025',
+                issueYear: '2025',
+                grade: 'A+',
+                status: 'valid'
+            },
+            'CERT-2024-001235': {
+                studentName: 'Jane Smith',
+                course: 'Data Science Fundamentals',
+                courseType: 'diploma',
+                duration: '12 Months',
+                trainer: 'Prof. Michael Chen',
+                issueDate: 'February 28, 2024',
+                issueYear: '2024',
+                grade: 'A',
+                status: 'valid'
+            },
+            'CERT-2023-005678': {
+                studentName: 'Mike Johnson',
+                course: 'Digital Marketing Workshop',
+                courseType: 'workshop',
+                duration: '3 Days',
+                trainer: 'Ms. Emily Rodriguez',
+                issueDate: 'December 10, 2023',
+                issueYear: '2023',
+                grade: 'B+',
+                status: 'valid'
+            }
+        };
+
+        document.getElementById('verificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const certificateId = document.getElementById('certificateId').value.trim();
+            
+            // Show loading state
+            const verifyBtn = document.getElementById('verifyBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            
+            verifyBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            
+            // Hide previous results
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('successResult').classList.add('hidden');
+            document.getElementById('errorResult').classList.add('hidden');
+            
+            // Simulate verification delay
+            setTimeout(() => {
+                const certificate = certificateDatabase[certificateId.toUpperCase()];
+                
+                if (certificate) {
+                    // Show success result
+                    document.getElementById('resultCertId').textContent = certificateId.toUpperCase();
+                    document.getElementById('resultStudentName').textContent = certificate.studentName;
+                    document.getElementById('resultCourse').textContent = certificate.course;
+                    document.getElementById('resultDuration').textContent = certificate.duration;
+                    document.getElementById('resultTrainer').textContent = certificate.trainer;
+                    document.getElementById('resultIssueDate').textContent = certificate.issueDate;
+                    document.getElementById('resultGrade').textContent = certificate.grade;
+                    
+                    document.getElementById('successResult').classList.remove('hidden');
+                } else {
+                    // Show error result
+                    document.getElementById('errorResult').classList.remove('hidden');
+                }
+                
+                document.getElementById('resultsSection').classList.remove('hidden');
+                
+                // Reset button state
+                verifyBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+            }, 2000);
+        });
+
+        // Auto-format certificate ID
+        document.getElementById('certificateId').addEventListener('input', function(e) {
+            let value = e.target.value.toUpperCase();
+            e.target.value = value;
+        });
+
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9858c22991325975',t:'MTc1ODk1MjU5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
